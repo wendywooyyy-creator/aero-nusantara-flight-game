@@ -1,6 +1,8 @@
 # Aero Nusantara
 
-![make.fun rank](https://img.shields.io/badge/make.fun-best--flight--game-orange)
+[![make.fun](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
+[![rank](https://make.fun/badge/best-flight-game-20261220-1200/wendywooyyy-creator/aero-nusantara-flight-game/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200/leaderboard)
+[![reward](https://make.fun/badge/best-flight-game-20261220-1200/wendywooyyy-creator/aero-nusantara-flight-game/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
 
 Arcade flight game senja di atas kota Nusantara: lepas landas dari runway,
 terbang melewati **8 ring emas** — di atas kota berlampu, jembatan kabel di
