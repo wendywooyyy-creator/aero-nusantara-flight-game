@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aero Nusantara — Flight Game</title>
+<title>AERO NUSANTARA: Sunset Ring Run — 8 Golden Rings Over City, Bridge and Waterfalls</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:100%;height:100%;overflow:hidden;background:#1b1440;font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#fff}
@@ -78,8 +78,8 @@
 
 <div class="hud panel" id="mission">
   <h1>AERO <span>NUSANTARA</span></h1>
-  <div class="sub">PK-RAI &middot; SENJA DI ATAS KOTA</div>
-  <div class="task" id="taskText">Lepas landas, terbang melewati 8 ring emas, lalu mendarat kembali di runway.</div>
+  <div class="sub">PK-RAI &middot; SUNSET OVER THE CITY</div>
+  <div class="task" id="taskText">Take off, fly through 8 golden rings, then land back on the runway.</div>
   <div id="ringbar"><div id="ringfill"></div></div>
   <div id="ringtext">Ring 0 / 8</div>
 </div>
@@ -91,33 +91,33 @@
 
 <div class="hud panel" id="mapWrap">
   <canvas id="minimap" width="150" height="150"></canvas>
-  <div id="nextRing">Ring berikutnya: —</div>
+  <div id="nextRing">Next ring: —</div>
 </div>
 
 <div class="hud panel" id="leftGauges">
-  <div class="lbl">KECEPATAN</div>
+  <div class="lbl">SPEED</div>
   <div><span class="big" id="spd">0</span> <span class="unit">KT</span></div>
   <div class="lbl">THROTTLE <span id="thrPct">0%</span></div>
   <div id="thrWrap"><div id="thrFill"></div></div>
 </div>
 
 <div class="hud panel" id="rightGauges">
-  <div class="lbl">KETINGGIAN</div>
+  <div class="lbl">ALTITUDE</div>
   <div><span class="big" id="alt">0</span> <span class="unit">FT</span></div>
   <div class="lbl">VERTICAL SPEED <span id="vs">0</span> FPM</div>
   <div class="flags"><span class="flag" id="flagFlap">FLAP</span><span class="flag on" id="flagGear">GEAR</span><span class="flag" id="flagBoost">BOOST</span></div>
 </div>
 
-<div class="hud" id="hint"><b>W/S</b> throttle &middot; <b>&uarr;&darr;</b> pitch &middot; <b>&larr;&rarr;</b> roll &middot; <b>A/D</b> rudder &middot; <b>Shift</b> boost &middot; <b>F</b> flap &middot; <b>G</b> gear &middot; <b>1–6</b> kamera &middot; drag mouse = lihat sekeliling</div>
+<div class="hud" id="hint"><b>W/S</b> throttle &middot; <b>&uarr;&darr;</b> pitch &middot; <b>&larr;&rarr;</b> roll &middot; <b>A/D</b> rudder &middot; <b>Shift</b> boost &middot; <b>F</b> flap &middot; <b>G</b> gear &middot; <b>1–6</b> camera &middot; drag mouse = look around</div>
 <div class="hud" id="toast"></div>
-<div class="hud" id="pauseTag">JEDA</div>
+<div class="hud" id="pauseTag">PAUSED</div>
 
 <div id="startCard"><div class="card">
   <h1>AERO <span>NUSANTARA</span></h1>
-  <p>Terbang senja di atas kota, sungai, jembatan kabel, dan air terjun.<br>Lewati <b>8 ring emas</b>, lalu mendarat mulus di runway.</p>
-  <div class="keys"><b>W/S</b> throttle &middot; <b>panah</b> pitch &amp; roll &middot; <b>A/D</b> rudder &middot; <b>Shift</b> boost<br>
-  <b>F</b> flap &middot; <b>G</b> gear &middot; <b>1–6</b> kamera &middot; <b>P</b> jeda &middot; <b>R</b> ulang &middot; <b>M</b> suara</div>
-  <button id="flyBtn">TERBANG</button>
+  <p>Fly at sunset over the city, river, cable bridge and waterfalls.<br>Thread <b>8 golden rings</b>, then land smoothly on the runway.</p>
+  <div class="keys"><b>W/S</b> throttle &middot; <b>arrow keys</b> pitch &amp; roll &middot; <b>A/D</b> rudder &middot; <b>Shift</b> boost<br>
+  <b>F</b> flap &middot; <b>G</b> gear &middot; <b>1–6</b> camera &middot; <b>P</b> pause &middot; <b>R</b> restart &middot; <b>M</b> sound</div>
+  <button id="flyBtn">FLY</button>
 </div></div>
 
 <script>
@@ -129,7 +129,7 @@
    ============================================================ */
 const canvas = document.getElementById('gl');
 const gl = canvas.getContext('webgl2', { antialias:true, alpha:false });
-if (!gl) document.body.innerHTML = '<p style="padding:40px">WebGL2 tidak tersedia di browser ini.</p>';
+if (!gl) document.body.innerHTML = '<p style="padding:40px">WebGL2 is not available in this browser.</p>';
 
 /* ---------- deterministic RNG + small math ---------- */
 function mulberry32(seed){ let a = seed >>> 0; return function(){ a |= 0; a = a + 0x6D2B79F5 | 0;
@@ -198,7 +198,7 @@ void main(){
   float alpha = vC.a * uAlpha;
   float emis = 0.0;
 
-  if (info == 5) {           /* terrain: sawah patchwork, grain, green slopes */
+  if (info == 5) {           /* terrain: rice-field patchwork, grain, green slopes */
     vec2 rp = mat2(0.86,-0.51,0.51,0.86) * vW.xz;
     vec2 plot = floor(rp / vec2(118.0, 84.0));
     float ph = hash(plot * 1.37);
@@ -844,7 +844,7 @@ function resetFlight(){
   S.ringsDone=0; S.finished=false; S.landed=false; S.elapsed=0; S.score=0;
   S.flap=false; S.gear=true; S.camYaw=0;
   document.getElementById('taskText').textContent =
-    'Lepas landas, terbang melewati 8 ring emas, lalu mendarat kembali di runway.';
+    'Take off, fly through 8 golden rings, then land back on the runway.';
 }
 
 /* screenshot staging: deterministic poses over recognisable terrain */
@@ -867,9 +867,9 @@ if (SHOT && SHOTS[SHOT]){
   document.getElementById('startCard').style.display='none';
   document.getElementById('hint').style.display='none';
   if (q.rings>=8) document.getElementById('taskText').textContent =
-    'Semua ring terlewati! Turun perlahan dan mendarat di runway.';
+    'All rings cleared! Descend gently and land on the runway.';
   else if (q.rings>0) document.getElementById('taskText').textContent =
-    'Ikuti ring emas berikutnya — jembatan, air terjun, dan danau menunggumu.';
+    'Follow the next golden ring — the bridge, waterfalls and lake await you.';
 }
 
 /* ---------- flight model (updateFlight) ---------- */
@@ -925,11 +925,11 @@ function updateFlight(dt){
     const gentle = S.vy > -9 && Math.abs(S.roll)<0.35;
     S.pos[1]=gy;
     if (!onRunway || !S.gear || !gentle){
-      if (S.speed>18){ toast('Pendaratan kasar','Kembali ke runway — coba lagi, pilot.'); resetFlight(); return; }
+      if (S.speed>18){ toast('Rough landing','Back to the runway — try again, pilot.'); resetFlight(); return; }
     } else if (S.ringsDone>=8 && !S.finished && S.speed<52){
       S.finished=true; S.score += 1000;
-      toast('Mendarat mulus!','Misi selesai dalam '+Math.round(S.elapsed)+' detik · Skor '+S.score);
-      document.getElementById('taskText').textContent='Misi selesai. Tekan R untuk terbang lagi.';
+      toast('Smooth landing!','Mission complete in '+Math.round(S.elapsed)+' seconds · Score '+S.score);
+      document.getElementById('taskText').textContent='Mission complete. Press R to fly again.';
     }
     if (S.pitch<0) S.pitch=0;
   }
@@ -940,9 +940,9 @@ function updateFlight(dt){
     const d=Math.hypot(S.pos[0]-r[0],S.pos[1]-r[1],S.pos[2]-r[2]);
     if (d < 37){
       S.ringsDone++; S.score += 250;
-      if (S.ringsDone>=8){ toast('Semua ring terlewati!','Sekarang mendarat di runway.');
-        document.getElementById('taskText').textContent='Semua ring terlewati! Turun perlahan dan mendarat di runway.'; }
-      else toast('Ring '+S.ringsDone+' / 8','Bagus! Lanjut ke ring berikutnya.');
+      if (S.ringsDone>=8){ toast('All rings cleared!','Now land on the runway.');
+        document.getElementById('taskText').textContent='All rings cleared! Descend gently and land on the runway.'; }
+      else toast('Ring '+S.ringsDone+' / 8','Nice! On to the next ring.');
       chime();
     }
   }
@@ -1151,12 +1151,12 @@ const $=id=>document.getElementById(id);
 function drawHUD(){
   const hdg=((S.yaw/D2R)%360+360)%360;
   const kt=Math.round(S.speed*2.1), ft=Math.max(0,Math.round((S.pos[1]-5)*7.5));
-  $('spd').textContent=kt; $('alt').textContent=ft.toLocaleString('id-ID');
+  $('spd').textContent=kt; $('alt').textContent=ft.toLocaleString('en-US');
   $('thrPct').textContent=Math.round(S.throttle*100)+'%';
   $('thrFill').style.width=(S.throttle*100)+'%';
   $('vs').textContent=Math.round(S.vy*140);
   $('hdgRead').innerHTML=String(Math.round(hdg)).padStart(3,'0')+'&deg;';
-  $('ringtext').textContent='Ring '+S.ringsDone+' / 8'+(S.score?' · Skor '+S.score:'');
+  $('ringtext').textContent='Ring '+S.ringsDone+' / 8'+(S.score?' · Score '+S.score:'');
   $('ringfill').style.width=(S.ringsDone/8*100)+'%';
   $('flagFlap').className='flag'+(S.flap?' on':'');
   $('flagGear').className='flag'+(S.gear?' on':'');
@@ -1167,8 +1167,8 @@ function drawHUD(){
   if (S.ringsDone<RINGS.length){
     const r=RINGS[S.ringsDone].p;
     const d=Math.round(Math.hypot(S.pos[0]-r[0],S.pos[1]-r[1],S.pos[2]-r[2])*2.2);
-    $('nextRing').textContent='Ring berikutnya: '+d+' m';
-  } else $('nextRing').textContent='Mendarat di runway';
+    $('nextRing').textContent='Next ring: '+d+' m';
+  } else $('nextRing').textContent='Land on the runway';
 
   /* compass tape */
   const cc=$('compass').getContext('2d');
@@ -1177,7 +1177,7 @@ function drawHUD(){
   cc.beginPath(); cc.roundRect(0,2,420,30,9); cc.fill();
   cc.strokeStyle='rgba(255,190,120,0.4)'; cc.stroke();
   cc.font='700 12px Arial'; cc.textAlign='center';
-  const names={0:'U',45:'TL',90:'T',135:'TG',180:'S',225:'BD',270:'B',315:'BL'};
+  const names={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SW',270:'W',315:'NW'};
   for (let d=-60;d<=60;d+=5){
     const deg=((Math.round(hdg/5)*5+d)%360+360)%360;
     const x=210+(deg-hdg+((deg-hdg>180)?-360:(deg-hdg<-180)?360:0))*3.4;
@@ -1216,7 +1216,7 @@ function drawHUD(){
   mm.strokeStyle='rgba(255,190,120,0.65)'; mm.lineWidth=2;
   mm.beginPath(); mm.arc(cx,cy,73,0,7); mm.stroke();
   mm.fillStyle='#ffd9ae'; mm.font='800 12px Arial'; mm.textAlign='center';
-  mm.fillText('U',cx,16);
+  mm.fillText('N',cx,16);
 }
 
 /* ---------- procedural audio ---------- */
@@ -1257,7 +1257,7 @@ function updateAudio(){
 /* ---------- input ---------- */
 function beginFlight(){
   if (!S.started){ S.started=true; $('startCard').style.display='none'; startAudio();
-    toast('Selamat terbang!','Tekan W untuk throttle, panah untuk mengendalikan.'); }
+    toast('Happy flying!','Press W for throttle, arrow keys to steer.'); }
 }
 $('flyBtn').addEventListener('click',beginFlight);
 window.addEventListener('keydown',e=>{
@@ -1270,7 +1270,7 @@ window.addEventListener('keydown',e=>{
   if (e.code>='Digit1'&&e.code<='Digit6') S.camMode=parseInt(e.code.slice(5),10);
   if (e.code==='KeyP'&&S.started){ S.paused=!S.paused;
     $('pauseTag').style.display=S.paused?'block':'none'; }
-  if (e.code==='KeyR'&&S.started){ resetFlight(); toast('Ulang dari runway',''); }
+  if (e.code==='KeyR'&&S.started){ resetFlight(); toast('Restarting from the runway',''); }
   if (e.code==='KeyM'){ muted=!muted; }
 });
 window.addEventListener('keyup',e=>{ keys[e.code]=false; });
